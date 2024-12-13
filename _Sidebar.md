@@ -7,9 +7,9 @@
 5. [Update Settings](https://github.com/beep-systems/quadrofleet.github.io/wiki/Update-Settings)
 6. [Using SSH](https://github.com/beep-systems/quadrofleet.github.io/wiki/Using-SSH)
 7. [Setting Up Control](https://github.com/beep-systems/quadrofleet.github.io/wiki/Setting-Up-Control)
-8. [Preparing for Flight](https://github.com/beep-systems/quadrofleet.github.io/wiki/Preparing-for-Flight)
-9. [Map Navigation](https://github.com/beep-systems/quadrofleet.github.io/wiki/Map-Navigation)
-10. [Flight Controller Settings](https://github.com/beep-systems/quadrofleet.github.io/wiki/Flight-Controller-Settings)
+8. [Flight Controller Settings](https://github.com/beep-systems/quadrofleet.github.io/wiki/Flight-Controller-Settings)
+9. [Preparing for Flight](https://github.com/beep-systems/quadrofleet.github.io/wiki/Preparing-for-Flight)
+10. [Map Navigation](https://github.com/beep-systems/quadrofleet.github.io/wiki/Map-Navigation)
 
 [Links](https://github.com/beep-systems/quadrofleet.github.io/wiki/Links)
 
