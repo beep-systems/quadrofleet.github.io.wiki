@@ -6,8 +6,6 @@ The system supports **gamepad-based operation** using XBOX or PlayStation contro
 QuadroFleet uses **VPN (OpenVPN)** for secure remote connections, **UDP** for efficient data transmission, and **H.264** for video streaming from onboard cameras.
 Designed for **reliability and performance**, it’s perfect for long-distance drone operations.
 
----
-
 ## Getting Started
 
 To successfully launch the QuadroFleet module, follow this step-by-step guide.
@@ -29,13 +27,9 @@ Each section provides detailed instructions to help you complete the setup.
 5. **Setting Up Control**  
    Install the control application on your computer to manage the drone remotely.
 
----
-
 ## Overview Section
 
 Start with the [**Overview**](https://github.com/beep-systems/quadrofleet.github.io/wiki/Overview) section to gain a general understanding of the project and how to use it effectively.
-
----
 
 ## Important Note: Drone Usage Regulations
 
