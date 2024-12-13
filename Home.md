@@ -33,7 +33,7 @@ Each section provides detailed instructions to help you complete the setup.
 
 ## Overview Section
 
-Start with the [**Overview**](https://github.com/beep-systems/quadrofleet.github.io/wiki/1.-Overview) section to gain a general understanding of the project and how to use it effectively.
+Start with the [**Overview**](https://github.com/beep-systems/quadrofleet.github.io/wiki/Overview) section to gain a general understanding of the project and how to use it effectively.
 
 ---
 
