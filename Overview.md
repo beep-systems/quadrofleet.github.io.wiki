@@ -1,5 +1,3 @@
-## Overview
-
 The entire hardware and software complex **QuadroFleet** consists of three main components that work together:
 
 - **FPV Drone Module**, installed directly on the drone and connected to the flight controller.
@@ -8,7 +6,7 @@ The entire hardware and software complex **QuadroFleet** consists of three main 
 
 ![System Diagram](link_to_image)
 
-### FPV Drone Module
+## FPV Drone Module
 
 The module installed on the FPV drone comprises the following components:
 
@@ -24,7 +22,7 @@ The **Camera** connects to the Raspberry Pi and provides a video stream, which i
 
 ![FPV Drone Module](link_to_image)
 
-### OpenVPN Server
+## OpenVPN Server
 
 The **OpenVPN Server** is a service that allows the creation of a Virtual Private Network (VPN), enabling data exchange without the need for additional network configurations. In this case, the VPN connection allows the operator to quickly and easily connect directly to the drone.
 
@@ -32,7 +30,7 @@ The OpenVPN service offers a free subscription, allowing up to two devices to co
 
 ![OpenVPN Server Configuration](link_to_image)
 
-### Operator's Computer Application
+## Operator's Computer Application
 
 The operator's computer application is a Java application that includes a miniature web server and utilizes the **SDL framework** for gamepad support. The main functions of the application include:
 
@@ -43,7 +41,5 @@ The operator's computer application is a Java application that includes a miniat
 - **Opening a page on the local web server**, displaying an interactive map showing the current location of the drone and target indicators.
 
 ![Operator's Application Interface](link_to_image)
-
-### Additional Information
 
 More detailed information about the principles of operation and configuration methods for each component can be found in the respective sections of the documentation.
