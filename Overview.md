@@ -2,7 +2,7 @@ The entire hardware and software complex **QuadroFleet** consists of three main 
 
 - **FPV Drone Module**, installed directly on the drone and connected to the flight controller.
 - **OpenVPN Server**, facilitating data transmission between the drone and the operator's computer.
-- **Operator's Computer Application**, receiving video streams and telemetry from the drone, and sending control commands back to the drone.
+- **Operator's Application**, receiving video streams and telemetry from the drone, and sending control commands back to the drone.
 
 ![System Diagram](https://quadrofleet.com/images/wiki/overview/1.png)
 
@@ -30,7 +30,7 @@ The OpenVPN service offers a free subscription, allowing up to two devices to co
 
 ![OpenVPN Connection](https://quadrofleet.com/images/wiki/overview/3.png)
 
-## Operator's Computer Application
+## Operator's Application
 
 The operator's computer application is a Java application that includes a miniature web server and utilizes the **SDL framework** for gamepad support. The main functions of the application include:
 
@@ -43,3 +43,5 @@ The operator's computer application is a Java application that includes a miniat
 ![Operator's Application](https://quadrofleet.com/images/wiki/overview/4.png)
 
 More detailed information about the principles of operation and configuration methods for each component can be found in the respective sections of the documentation.
+
+**It is recommended to start with [assembling the module](https://github.com/beep-systems/quadrofleet.github.io/wiki/Module-Assembly), as this is the most important stage of all.**
