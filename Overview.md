@@ -4,7 +4,7 @@ The entire hardware and software complex **QuadroFleet** consists of three main 
 - **OpenVPN Server**, facilitating data transmission between the drone and the operator's computer.
 - **Operator's Computer Application**, receiving video streams and telemetry from the drone, and sending control commands back to the drone.
 
-![System Diagram](link_to_image)
+![System Diagram](https://quadrofleet.com/images/wiki/overview/1.png)
 
 ## FPV Drone Module
 
@@ -20,7 +20,7 @@ The module installed on the FPV drone comprises the following components:
 
 The **Camera** connects to the Raspberry Pi and provides a video stream, which is converted to the **H.264** format using the **GStreamer** utility installed on the Raspberry Pi. The video stream is then transmitted to the operator's computer as UDP packets without additional synchronization. This approach minimizes latency but may affect the quality of the transmitted image.
 
-![FPV Drone Module](link_to_image)
+![FPV Drone Module](https://quadrofleet.com/images/wiki/overview/2.png)
 
 ## OpenVPN Server
 
@@ -28,7 +28,7 @@ The **OpenVPN Server** is a service that allows the creation of a Virtual Privat
 
 The OpenVPN service offers a free subscription, allowing up to two devices to connect simultaneously. **QuadroFleet** requires exactly two devices: the module on the FPV drone and the operator's computer. The module is configured so that as soon as it gains internet access, it automatically establishes a VPN connection without the need for manual initiation.
 
-![OpenVPN Server Configuration](link_to_image)
+![OpenVPN Connection](https://quadrofleet.com/images/wiki/overview/3.png)
 
 ## Operator's Computer Application
 
@@ -40,6 +40,6 @@ The operator's computer application is a Java application that includes a miniat
 - **Launching the GStreamer application** with predefined parameters to receive the video stream from the drone.
 - **Opening a page on the local web server**, displaying an interactive map showing the current location of the drone and target indicators.
 
-![Operator's Application Interface](link_to_image)
+![Operator's Application](https://quadrofleet.com/images/wiki/overview/4.png)
 
 More detailed information about the principles of operation and configuration methods for each component can be found in the respective sections of the documentation.
