@@ -3,7 +3,7 @@
 QuadroFleet is an advanced system designed for **low-latency drone control** and **FPV streaming** over 4G networks.
 Leveraging the **CRSF (Crossfire) protocol**, it ensures precise communication with flight controllers.
 The system supports **gamepad-based operation** using XBOX or PlayStation controllers, offering a seamless and intuitive control experience.
-QuadroFleet uses **VPN (OpenVPN)** for secure remote connections, **UDP** for efficient data transmission, and **H.264** for video streaming from onboard cameras.
+QuadroFleet uses **VPN (WireGuard)** for secure remote connections, **UDP** for efficient data transmission, and **H.265** for video streaming from onboard cameras.
 Designed for **reliability and performance**, it’s perfect for long-distance drone operations.
 
 ## Getting Started
@@ -15,17 +15,14 @@ Each section provides detailed instructions to help you complete the setup.
 1. **Module Assembly**  
    Assemble the module yourself using components available online, or contact me for assistance with assembly.
    
-2. **Setting Up OpenVPN**  
-   Create a free OpenVPN account and download profiles to use on your devices.
+2. **Setting Up VPN**  
+   Install the WireGuard server on a VPS or on your local PC.
+
+3. **Update Settings**  
+   Update the configuration via the WebUI.
    
-3. **Flashing the SD Card**  
-   Flash the SD card with the preconfigured image provided.
-   
-4. **Update Settings**  
-   Update the configuration on the SD card by editing text files as needed.
-   
-5. **Setting Up Control**  
-   Install the control application on your computer to manage the drone remotely.
+4. **Setting Up Control**  
+   Install the control application on your computer or phone to manage the drone remotely.
 
 ## Overview Section
 
