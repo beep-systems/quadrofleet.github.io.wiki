@@ -1,8 +1,37 @@
-The entire hardware and software complex **QuadroFleet** consists of three main components that work together:
+## Features
 
-- **FPV Drone Module**, installed directly on the drone and connected to the flight controller.
-- **VPN Server**, facilitating data transmission between the drone and the operator's computer.
-- **Operator's Application**, receiving video streams and telemetry from the drone, and sending control commands back to the drone.
+* **Low Latency Video:** Real-time video feed with latency <100 ms.
+* **Connection Loss Handling:** Automatic hover, land, or Return-To-Home (RTH) when a link is lost.
+* **Live GPS Tracking:** Displays real-time drone location using OpenStreetMap.
+* **Extended Range:** Significantly longer range compared to traditional 2.4 GHz radio systems by using cellular networks.
+* **On-Screen Display (OSD):** Telemetry such as battery voltage, compass heading, GPS coordinates, speed, and altitude is overlaid on the video.
+
+## System Architecture
+
+1. **Video & Telemetry Uplink**
+   An OpenIPC-based camera streams video and handles control communication over a secure WireGuard VPN using UDP sockets.
+   It transmits and receives Crossfire (CRSF) telemetry data via UART to/from the flight controller.
+
+2. **Ground Station — *QuadroFleet* (Operator Side)**
+
+    * Establishes a secure VPN tunnel to the drone using WireGuard.
+    * Reads joystick input (throttle, pitch, roll, yaw, etc.) from a connected gamepad or RC transmitter.
+    * Encodes input into CRSF channel frames and sends them to the drone via UDP.
+    * Receives and decodes telemetry data from the drone.
+    * Overlays telemetry on the live video stream and updates the drone's position on an interactive map.
+
+3. **Drone**
+
+    * Connects to the ground station over WireGuard VPN.
+    * Receives CRSF control frames via UDP and forwards them to the flight controller via UART.
+    * Collects telemetry from the flight controller and sends it back to the ground station over UDP.
+    * Streams the video feed in H.265 format to the ground station using UDP.
+
+4. **Safety & Resilience**
+
+    * If the connection is lost for more than 250 ms (configurable), the drone switches to hover mode.
+    * If communication is not restored within 5 seconds (configurable), the drone performs an automatic landing or Return-To-Home (RTH), based on
+      flight controller settings.
 
 ![System Diagram](https://quadrofleet.com/images/wiki/overview/1.png)
 
