@@ -33,7 +33,7 @@
     * If communication is not restored within 5 seconds (configurable), the drone performs an automatic landing or Return-To-Home (RTH), based on
       flight controller settings.
 
-![System Diagram](https://quadrofleet.com/images/wiki/overview/1.png)
+![System Diagram](https://quadrofleet.com/images/wiki/overview/pic1.png)
 
 ## FPV Drone Module
 
@@ -46,13 +46,13 @@ The module installed on the FPV drone comprises the following components:
 
 **4G Modem** is necessary for establishing an internet connection and transmitting data between the operator and the module.
 
-![FPV Drone Module](https://quadrofleet.com/images/wiki/overview/2.png)
+![FPV Drone Module](https://quadrofleet.com/images/wiki/overview/pic2.png)
 
 ## VPN Server
 
 The **VPN Server** is a service that allows the creation of a Virtual Private Network (VPN), enabling data exchange without the need for additional network configurations. In this case, the VPN connection allows the operator to quickly and easily connect directly to the drone.
 
-![OpenVPN Connection](https://quadrofleet.com/images/wiki/overview/3.png)
+![OpenVPN Connection](https://quadrofleet.com/images/wiki/overview/pic3.png)
 
 ## Operator's Application
 
@@ -63,7 +63,7 @@ The operator's computer application is a Java application that includes a miniat
   - Sending control commands from the joystick.
 - **Opening a page on the local web server**, displaying an interactive map showing the current location of the drone and target indicators.
 
-![Operator's Application](https://quadrofleet.com/images/wiki/overview/4.png)
+![Operator's Application](https://quadrofleet.com/images/wiki/overview/pic4.png)
 
 More detailed information about the principles of operation and configuration methods for each component can be found in the respective sections of the documentation.
 
