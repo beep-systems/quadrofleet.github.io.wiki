@@ -23,5 +23,5 @@
 
 ## Wiring
 
-![Wiring](images/wiring.png "Wiring")
+<div align="center"><img src="https://quadrofleet.com/images/wiki/module/pic1.png" alt="Wiring"></div>
 
