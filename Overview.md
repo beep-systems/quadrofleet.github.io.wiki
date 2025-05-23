@@ -39,8 +39,8 @@
 
 The module installed on the FPV drone comprises the following components:
 
-- **IP camera with OpenIPC firmware (SSC30KQ, SSC338Q)**
-- **4G Modem (EC25, EP06)**
+- **IP camera with OpenIPC firmware (i.e. SSC30KQ, SSC338Q)**
+- **4G Modem (i.e. EC25, EP06)**
 
 **OpenIPC camera** connects to the flight controller's I/O pins via a serial port. Data exchange with the flight controller is carried out using the **CRSF (Crossfire)** protocol. It provides a video stream, which is converted to the **H.265** format and then transmitted to the operator's computer as UDP packets without additional synchronization. This approach minimizes latency but may affect the quality of the transmitted image.
 
