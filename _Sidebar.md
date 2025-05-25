@@ -10,6 +10,7 @@
 * [Preparing for Flight](https://github.com/beep-systems/quadrofleet.github.io/wiki/Preparing-for-Flight)
 * [Operator's Application](https://github.com/beep-systems/quadrofleet.github.io/wiki/Operators-Application)
 * [Map Navigation](https://github.com/beep-systems/quadrofleet.github.io/wiki/Map-Navigation)
+* [Troubleshooting](https://github.com/beep-systems/quadrofleet.github.io/wiki/Troubleshooting)
 * [Links](https://github.com/beep-systems/quadrofleet.github.io/wiki/Links)
 
 
