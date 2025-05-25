@@ -1,50 +1,56 @@
+QuadroFleet is a modular, open-source platform for controlling FPV drones over cellular networks. It integrates low-latency video streaming, secure communication, and robust safety features, making it suitable for both hobbyists and professional applications.
+
 ## Features
 
-* **Low Latency Video:** Real-time video feed with latency <100 ms.
-* **Connection Loss Handling:** Automatic hover, land, or Return-To-Home (RTH) when a link is lost.
-* **Live GPS Tracking:** Displays real-time drone location using OpenStreetMap.
-* **Extended Range:** Significantly longer range compared to traditional 2.4 GHz radio systems by using cellular networks.
-* **On-Screen Display (OSD):** Telemetry such as battery voltage, compass heading, GPS coordinates, speed, and altitude is overlaid on the video.
+- **Low-Latency Video**: Delivers FPV streams with <100 ms latency using H.265 encoding.
+- **Connection Loss Handling**: Configurable failsafe modes (hover, land, or RTH) activate on signal loss.
+- **Live GPS Tracking**: Displays drone position on an interactive OpenStreetMap interface.
+- **Extended Range**: Leverages 4G/5G networks for ranges far beyond traditional 2.4 GHz systems.
+- **On-Screen Display (OSD)**: Overlays telemetry (battery voltage, GPS coordinates, speed, altitude, compass) on the video feed.
+- **Cross-Platform Control**: Supports XBOX, PlayStation, or RC controllers via USB.
 
 ## System Architecture
 
-1. **Video & Telemetry Uplink**
-   An OpenIPC-based camera streams video and handles control communication over a secure WireGuard VPN using UDP sockets.
-   It transmits and receives Crossfire (CRSF) telemetry data via UART to/from the flight controller.
+QuadroFleet operates through a client-server model, with components communicating over a secure **WireGuard VPN** using **UDP** for minimal latency.
 
-2. **Ground Station — *QuadroFleet* (Operator Side)**
+### 1. Drone Module
+- **Hardware**: 
+  - OpenIPC-based IP camera (e.g., SSC30KQ, SSC338Q) for video and telemetry.
+  - 4G/5G modem (e.g., Quectel EC25, EP06) for internet connectivity.
+  - Flight controller (e.g., SpeedyBee F405) interfaced via UART using the **CRSF protocol**.
+- **Functionality**:
+  - Streams H.265 video over UDP without additional synchronization to minimize latency.
+  - Receives CRSF control frames and forwards them to the flight controller.
+  - Collects and transmits telemetry (e.g., battery, GPS) to the ground station.
 
-    * Establishes a secure VPN tunnel to the drone using WireGuard.
-    * Reads joystick input (throttle, pitch, roll, yaw, etc.) from a connected gamepad or RC transmitter.
-    * Encodes input into CRSF channel frames and sends them to the drone via UDP.
-    * Receives and decodes telemetry data from the drone.
-    * Overlays telemetry on the live video stream and updates the drone's position on an interactive map.
+### 2. Ground Station (Operator Side)
+- **Hardware**: PC or smartphone running the QuadroFleet application.
+- **Functionality**:
+  - Establishes a WireGuard VPN tunnel to the drone.
+  - Reads joystick inputs (throttle, pitch, roll, yaw) from a gamepad or RC transmitter.
+  - Encodes inputs into CRSF frames and sends them via UDP.
+  - Decodes telemetry and overlays it on the video stream.
+  - Displays real-time drone position on an OpenStreetMap-based interface.
 
-3. **Drone**
+### 3. VPN Server
+- **Purpose**: Facilitates secure, direct communication between the drone and ground station.
+- **Setup**: Runs WireGuard on a VPS or local PC, requiring minimal configuration.
+- **Benefits**: Eliminates complex network setups and ensures data privacy.
 
-    * Connects to the ground station over WireGuard VPN.
-    * Receives CRSF control frames via UDP and forwards them to the flight controller via UART.
-    * Collects telemetry from the flight controller and sends it back to the ground station over UDP.
-    * Streams the video feed in H.265 format to the ground station using UDP.
-
-4. **Safety & Resilience**
-
-    * If the connection is lost for more than 250 ms (configurable), the drone switches to hover mode.
-    * If communication is not restored within 5 seconds (configurable), the drone performs an automatic landing or Return-To-Home (RTH), based on
-      flight controller settings.
+### 4. Safety & Resilience
+- **Connection Loss**: 
+  - After 250 ms (configurable), the drone enters hover mode.
+  - After 5 seconds (configurable), it initiates landing or RTH based on flight controller settings.
+- **Redundancy**: Optional ELRS (ExpressLRS) backup for local control if cellular connectivity fails.
 
 <div align="center"><img src="https://quadrofleet.com/images/wiki/overview/pic1.png" alt="System Diagram"></div>
 
 ## FPV Drone Module
 
-The module installed on the FPV drone comprises the following components:
-
-- **IP camera with OpenIPC firmware (i.e. SSC30KQ, SSC338Q)**
-- **4G Modem (i.e. EC25, EP06)**
-
-**OpenIPC camera** connects to the flight controller's I/O pins via a serial port. Data exchange with the flight controller is carried out using the **CRSF (Crossfire)** protocol. It provides a video stream, which is converted to the **H.265** format and then transmitted to the operator's computer as UDP packets without additional synchronization. This approach minimizes latency but may affect the quality of the transmitted image.
-
-**4G Modem** is necessary for establishing an internet connection and transmitting data between the operator and the module.
+The drone module integrates:
+- **OpenIPC Camera**: Connects to the flight controller via UART, using CRSF for telemetry and control. Streams H.265 video over UDP.
+- **4G/5G Modem**: Provides internet connectivity for VPN and data transmission.
+- **Power Management**: A DC-DC buck converter ensures stable 5V power for the camera and modem.
 
 <div align="center"><img src="https://quadrofleet.com/images/wiki/overview/pic2.png" alt="FPV Drone Module"></div>
 
@@ -56,15 +62,22 @@ The **VPN Server** is a service that allows the creation of a Virtual Private Ne
 
 ## Operator's Application
 
-The operator's computer application is a Java application that includes a miniature web server and utilizes the **SDL framework** for gamepad support. The main functions of the application include:
+The QuadroFleet control application is a **Java-based program** with:
+- **SDL Framework**: Supports gamepad input (XBOX, PlayStation, or RC controllers).
+- **Web Server**: Hosts a local interface displaying:
+  - Live video feed with OSD telemetry.
+  - Interactive map for GPS tracking.
+- **UDP Communication**: Sends control commands and receives telemetry/video.
 
-- **Data exchange with the drone via the UDP protocol**:
-  - Receiving telemetry from the drone.
-  - Sending control commands from the joystick.
-- **Opening a page on the local web server**, displaying an interactive map showing the current location of the drone and target indicators.
+Android [QuadroFleet app](https://play.google.com/store/apps/details?id=systems.beep.christof&hl=en) is also available.
 
 <div align="center"><img src="https://quadrofleet.com/images/wiki/overview/pic4.png" alt="Operator's Application"></div>
 
-More detailed information about the principles of operation and configuration methods for each component can be found in the respective sections of the documentation.
+## Next Steps
 
-**It is recommended to start with [assembling the module](https://github.com/beep-systems/quadrofleet.github.io/wiki/Module-Assembly), as this is the most important stage of all.**
+1. **Assemble the Drone Module**: Follow the [Module Assembly](https://github.com/beep-systems/quadrofleet.github.io/wiki/Module-Assembly) guide.
+2. **Configure VPN**: Set up WireGuard as described in [Setting Up VPN](https://github.com/beep-systems/quadrofleet.github.io/wiki/Setting-Up-VPN).
+3. **Flash Firmware**: Install OpenIPC firmware per the [Firmware](https://github.com/beep-systems/quadrofleet.github.io/wiki/Firmware) guide.
+4. **Tune Settings**: Configure camera and app settings in [Update Settings](https://github.com/beep-systems/quadrofleet.github.io/wiki/Update-Settings).
+
+For troubleshooting, refer to the [Troubleshooting](https://github.com/beep-systems/quadrofleet.github.io/wiki/Troubleshooting) section.
