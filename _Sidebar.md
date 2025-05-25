@@ -8,6 +8,7 @@
 * [Setting Up Control](https://github.com/beep-systems/quadrofleet.github.io/wiki/Setting-Up-Control)
 * [Flight Controller Settings](https://github.com/beep-systems/quadrofleet.github.io/wiki/Flight-Controller-Settings)
 * [Preparing for Flight](https://github.com/beep-systems/quadrofleet.github.io/wiki/Preparing-for-Flight)
+* [Operator's Application](https://github.com/beep-systems/quadrofleet.github.io/wiki/Operators-Application)
 * [Map Navigation](https://github.com/beep-systems/quadrofleet.github.io/wiki/Map-Navigation)
 * [Links](https://github.com/beep-systems/quadrofleet.github.io/wiki/Links)
 
