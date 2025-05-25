@@ -1,39 +1,48 @@
 # QuadroFleet: Advanced Drone Control System
 
-QuadroFleet is an advanced system designed for **low-latency drone control** and **FPV streaming** over 4G networks.
-Leveraging the **CRSF (Crossfire) protocol**, it ensures precise communication with flight controllers.
-The system supports **gamepad-based operation** using XBOX or PlayStation controllers, offering a seamless and intuitive control experience.
-QuadroFleet uses **VPN (WireGuard)** for secure remote connections, **UDP** for efficient data transmission, and **H.265** for video streaming from onboard cameras.
-Designed for **reliability and performance**, it’s perfect for long-distance drone operations.
+**QuadroFleet** is a cutting-edge platform for **low-latency drone control** and **First-Person View (FPV) streaming** over 4G/5G networks. It leverages the **CRSF (Crossfire) protocol** for precise communication with flight controllers, ensuring reliable and responsive drone operation. The system supports **gamepad-based control** using XBOX, PlayStation, or other USB-compatible controllers, providing an intuitive user experience. QuadroFleet employs **WireGuard VPN** for secure remote connections, **UDP** for efficient data transmission, and **H.265** encoding for high-quality, low-latency video streaming from onboard cameras. Designed for **reliability, performance, and extended range**, QuadroFleet is ideal for long-distance drone operations, such as aerial inspections, search and rescue, or hobbyist FPV flying.
+
+## Key Features
+- **Low-Latency Video Streaming**: Real-time FPV with latency under 100 ms.
+- **Extended Range**: Operates over cellular networks, surpassing traditional 2.4 GHz radio limits.
+- **Robust Safety Mechanisms**: Automatic hover, landing, or Return-To-Home (RTH) on connection loss.
+- **Live GPS Tracking**: Real-time drone positioning on an interactive OpenStreetMap interface.
+- **On-Screen Display (OSD)**: Overlays critical telemetry (battery, GPS, speed, etc.) on the video feed.
 
 ## Getting Started
 
-To successfully launch the QuadroFleet module, follow this step-by-step guide.
-Each section provides detailed instructions to help you complete the setup.
+Follow this step-by-step guide to set up and launch your QuadroFleet system. Each section links to detailed instructions for a smooth setup process.
 
 ### Key Steps:
 1. **Module Assembly**  
-   Assemble the module yourself using components available online, or contact me for assistance with assembly.
+   Build the drone module using off-the-shelf components or contact the QuadroFleet team for assembly support.  
+   See: [Module Assembly](https://github.com/beep-systems/quadrofleet.github.io/wiki/Module-Assembly)
    
-2. **Setting Up VPN**  
-   Install the WireGuard server on a VPS or on your local PC.
+2. **VPN Configuration** 
+   Set up a **WireGuard VPN** server on a Virtual Private Server (VPS) or local PC to enable secure communication.  
+   See: [Setting Up VPN](https://github.com/beep-systems/quadrofleet.github.io/wiki/Setting-Up-VPN)
 
-3. **Update Settings**  
-   Update the configuration via the WebUI.
+3. **Firmware and Settings** 
+   Flash the OpenIPC firmware and configure settings via the camera’s WebUI.  
+   See: [Firmware](https://github.com/beep-systems/quadrofleet.github.io/wiki/Firmware) and [Update Settings](https://github.com/beep-systems/quadrofleet.github.io/wiki/Update-Settings)
    
-4. **Setting Up Control**  
-   Install the control application on your computer or phone to manage the drone remotely.
+4. **Control Application**
+   Install the QuadroFleet control application on your PC or smartphone to manage the drone remotely.  
+   See: [Operator's Application](https://github.com/beep-systems/quadrofleet.github.io/wiki/Operators-Application)
 
-## Overview Section
+## Start Here
 
-Start with the [**Overview**](https://github.com/beep-systems/quadrofleet.github.io/wiki/Overview) section to gain a general understanding of the project and how to use it effectively.
+Begin with the [Overview](https://github.com/beep-systems/quadrofleet.github.io/wiki/Overview) section to understand the system architecture, components, and operational principles.
 
-## Important Note: Drone Usage Regulations
+## Important: Drone Usage Regulations
 
-This device lets you control drones over **4G networks**, making long-distance control possible.
-But before you jump into using this technology, it's essential to know the **rules and regulations** in your country.
-In many places, like **Europe** and the **United States**, there are strict laws about how drones can be used.
-For example, flying a drone beyond your **visual line of sight (VLOS)** might be restricted unless you have special permissions.
-It's strongly recommended to **check the laws and regulations** where you plan to use your drone.
-It's your responsibility to follow the rules and ensure you're flying legally.
-**Breaking these rules** can lead to legal consequences. Stay safe, fly responsibly, and enjoy using **QuadroFleet**!
+QuadroFleet enables **long-distance drone control** over cellular networks, but compliance with local regulations is critical. Drone laws vary by region:
+- In **Europe**, EASA regulations may restrict Beyond Visual Line of Sight (BVLOS) operations without permits.
+- In the **United States**, FAA Part 107 rules require specific certifications for BVLOS or commercial use.
+- Other regions may have unique restrictions on drone altitude, weight, or operational areas.
+
+**Always check local regulations** before flying. Non-compliance may result in fines, confiscation, or legal action. Fly responsibly and ensure you have necessary permissions. For guidance, refer to:
+- [EASA Drone Regulations](https://www.easa.europa.eu/en/domains/drones-air-mobility/drones-air-mobility-landscape/Understanding-European-Drone-Regulations-and-the-Aviation-Regulatory-System)
+- [FAA Drone Rules](https://www.faa.gov/uas)
+
+**Stay safe, fly legally, and enjoy QuadroFleet!**
