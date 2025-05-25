@@ -56,3 +56,9 @@ This guide details the components and steps to assemble the QuadroFleet drone mo
    - Power on the drone and verify the flight controller boots correctly.
    - Check camera connectivity via the OpenIPC web interface (default IP via DHCP).
    - Test modem connectivity by inserting a **SIM card** and confirming 4G/5G signal.
+
+### Notes
+- Ensure all components are securely mounted to withstand vibrations.
+- Use high-quality soldering for reliable connections.
+- Verify battery capacity matches your flight duration needs.
+- For detailed wiring, refer to the [SpeedyBee F405 manual](https://www.speedybee.com/speedybee-f405-v4-bls-60a-30x30-fc-esc-stack/#Manual) and [OpenIPC documentation](https://openipc.org).
