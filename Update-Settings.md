@@ -1,14 +1,14 @@
-### OpenIPC settings
+This guide covers configuring the OpenIPC camera and Masina client application for optimal QuadroFleet performance.
 
-* Before sending the drone to the field, you need to set up the camera and Masina client app.
-* Configure WireGuard server.
-* Launch desktop-station or phone application
+### Prerequisites
+- A flashed OpenIPC camera with QuadroFleet firmware.
+- A running WireGuard VPN server (see [Setting Up VPN](https://github.com/beep-systems/quadrofleet.github.io/wiki/Setting-Up-VPN)).
+- The QuadroFleet control application installed on a PC or smartphone.
 
-#### Masina client configuration
-
-1. Open the web interface of the camera.
-2. Go to the **Extension** >> ***Wireguard* menu and set the following settings:
-   ```
+### Step 1: OpenIPC Camera Settings
+1. Access the camera’s web interface via its IP address (assigned via DHCP).
+2. Navigate to **Extensions** > **WireGuard** and configure:
+   ```bash
    host=10.253.0.3
    LOCAL_TIMEOUT=300000
    FAILSAFE_TIMEOUT=10000
@@ -17,28 +17,42 @@
    CONTROL_PORT=2223
    CAM_INFO_PORT=2224
    ```
-    * `10.253.0.3` is the IP address of the PC or smartphone inside VPN running the QuadroFleet application.
-    * `LOCAL_TIMEOUT` is the time in milliseconds after which the drone will switch to ELRS mode if the connection is lost (optional).
-    * `FAILSAFE_TIMEOUT` is the time in milliseconds after which the drone will switch to FAILSAFE mode if the connection is lost.
-    * `STABILIZE_TIMEOUT` is the time in milliseconds after which the drone will switch to hover mode if the connection is lost.
-    * `ELRS_SWITCH_PIN` is the GPIO pin to which the ELRS switch is connected.
-    * `CONTROL_PORT` is the port number on which the QuadroFleet application will listen for incoming UDP packets.
-    * `CAM_INFO_PORT` is the port number on which the QuadroFleet application will listen for incoming UDP packets with camera information.
+   - `host`: IP of the operator device (e.g., PC/phone) in the VPN.
+   - `LOCAL_TIMEOUT`: Time (ms) before switching to ELRS mode (optional, set to 0 if unused).
+   - `FAILSAFE_TIMEOUT`: Time (ms) before entering failsafe mode (e.g., RTH).
+   - `STABILIZE_TIMEOUT`: Time (ms) before entering hover mode on connection loss.
+   - `ELRS_SWITCH_PIN`: GPIO pin for ELRS switch (0 if unused).
+   - `CONTROL_PORT`: remote UDP port for control commands.
+   - `CAM_INFO_PORT`: remote UDP port for camera telemetry.
 
-#### Video stream settings
+3. Save and reboot the camera.
 
-1. Open the web interface of the camera.
-2. Go to the **Majestic** >> ***Settings* menu and set the following settings:
-3. Video0 settings:
-   ```
+### Step 2: Video Stream Settings
+1. In the web interface, go to **Majestic** > **Settings**.
+2. Configure **Video0** settings:
+   ```bash
    Video codec: h265
    Video resolution: 960x720
    Video frame rate: 60
-   Video bitrate: 256
+   Video bitrate: 256 kbps
    ```
-4. Or (optional) you can use **Camera runtime settings**:
-   ```
+3. Alternatively, use runtime settings:
+   ```bash
    FPS: 60
    Bitrate: 256 kbps
    Video resolution: 960x720 4:3
    ```
+4. Apply changes and verify the video stream via the control application.
+5. Restart Majestic.
+
+### Step 3: Launch the Control Application
+1. Start the QuadroFleet application on your PC or smartphone.
+2. Ensure the VPN tunnel is active (see [Setting Up VPN](https://github.com/beep-systems/quadrofleet.github.io/wiki/Setting-Up-VPN)).
+3. Verify the application receives video and telemetry:
+   - Check the OSD for battery, GPS, and speed data.
+   - Confirm the interactive map displays the drone’s position.
+
+### Notes
+- Lower bitrates (e.g., 256 kbps) reduce data usage but may impact video quality in poor network conditions.
+- Test settings in a controlled environment before field deployment.
+- Save a backup of the camera’s configuration file via the web interface.
