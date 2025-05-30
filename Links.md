@@ -1,1 +1,1 @@
-Links
+* [MasinaV3](https://github.com/danielbanar/MasinaV3) — a project that serves as a source of inspiration; its client is used as a base for modification.
