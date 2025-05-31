@@ -1,6 +1,4 @@
-### Flight controller
-
-#### Channel mapping
+### Channel mapping
 
    ```
    CH1		Axis Roll:                          AXIS_X
@@ -12,3 +10,25 @@
    CH6		Switch LB (Acro, Horizon, Angle):   AXIS_RY
    CH7		Switch RT (Alt hold):               AXIS_RUDDER
    CH8		Switch RB (Fail safe):              AXIS_RZ
+   ```
+
+### Configuration tab
+<div align="center"><img src="https://quadrofleet.com/images/wiki/fc/configuration.png" alt="Configuration"></div>
+
+### Outputs tab
+<div align="center"><img src="https://quadrofleet.com/images/wiki/fc/outputs.png" alt="Outputs"></div>
+
+### Mixer tab
+<div align="center"><img src="https://quadrofleet.com/images/wiki/fc/mixer.png" alt="Mixer"></div>
+
+### Ports tab
+<div align="center"><img src="https://quadrofleet.com/images/wiki/fc/ports.png" alt="Ports"></div>
+
+### Modes tab
+<div align="center"><img src="https://quadrofleet.com/images/wiki/fc/modes.png" alt="Modes"></div>
+
+### Receiver tab
+<div align="center"><img src="https://quadrofleet.com/images/wiki/fc/receiver.png" alt="Receiver"></div>
+
+### GPS tab
+<div align="center"><img src="https://quadrofleet.com/images/wiki/fc/gps.png" alt="GPS"></div>
