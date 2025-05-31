@@ -1,3 +1,9 @@
+There are currently several popular firmware options for drones — SpeedyBee and iNav.
+According to experienced users, SpeedyBee is better suited for fast FPV drones that perform aggressive maneuvers and acrobatics.
+For the QuadroFleet project, iNav is recommended, as it is more suitable for long-range flights and stable navigation.
+
+Below are the iNav configuration settings and the list of used control channels.
+
 ### Channel mapping
 
    ```
