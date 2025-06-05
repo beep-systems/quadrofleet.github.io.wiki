@@ -85,11 +85,70 @@ Includes:
 
 ### Android application
 
-#### Main view
 <div align="center"><img src="https://quadrofleet.com/images/wiki/app/android-main.jpg" alt="Main view"></div>
 
-#### Status view
+After launching the app and entering the drone control section, the screen displays a **live video stream** from the drone, along with **virtual joysticks**.
+
+The operator can control the drone using these virtual joysticks, or by connecting external controllers such as:
+
+* **XBOX** or **PlayStation gamepads**
+* Full-featured remotes like the **Radiomaster TX12**
+
+**Joystick mapping:**
+
+* **Left stick** — controls **Pitch** and **Roll**
+* **Right stick** — controls **Throttle** and **Yaw**
+
+The video stream is in **H.265 format**, with a resolution set in the OpenIPC camera configuration on the drone.
+
+An **OSD (On-Screen Display)** overlay shows critical telemetry data.
+The OSD is divided into **6 functional blocks**:
+
+#### 1. **Top-Left Block**
+
+Displays **flight mode status** and includes **interactive switches** to toggle each mode:
+
+* `Armed` — the drone is activated, motors are spinning
+* `Angle` — stabilized flight mode; if disabled, `Acro` mode is active
+* `AltHold` — altitude hold mode; requires additional configuration in the flight controller
+
+#### 2. **Top-Center Block**
+
+Contains the **compass** (if enabled).
+When waypoints are added to the map, they appear as indicators below the compass.
+As the drone's heading changes, the waypoint indicators rotate accordingly to assist with navigation.
+
+#### 3. **Top-Right Block**
+
+Includes **buttons** to toggle between **map view** and **drone information panel**.
+
+#### 4. **Middle-Left Block**
+
+Displays **current battery status**.
+
+#### 5. **Middle-Right Block**
+
+Shows the **flight controller’s current status**.
+
+#### 6. **Bottom Block**
+
+Contains the **virtual joysticks**, allowing full drone control directly from the mobile device without any external hardware.
+
 <div align="center"><img src="https://quadrofleet.com/images/wiki/app/android-status.jpg" alt="Status view"></div>
 
-#### Navigationview
+All **drone and camera telemetry data** displayed in the mobile application is identical to the information shown in the desktop interface:
+
+* **Battery status**
+* **Camera temperature**
+* **Data link metrics**
+* **Altitude**, **speed**, and **position**
+
 <div align="center"><img src="https://quadrofleet.com/images/wiki/app/android-map.jpg" alt="Navigation view"></div>
+
+The map displays the **current position of the drone**, with **automatic centering** based on GPS updates.
+
+* **Tap and hold + drag** — allows the operator to **explore other areas** on the map manually.
+  Once released, the map **re-centers on the drone**.
+
+* **Two-finger hold + pinch/expand gesture** — activates **zoom mode** for adjusting the map’s zoom level.
+  Releasing the fingers keeps the **selected zoom level**, but still **re-centers the map on the drone** position.
