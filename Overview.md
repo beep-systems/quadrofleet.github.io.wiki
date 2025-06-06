@@ -1,5 +1,8 @@
 QuadroFleet is a modular, open-source platform for controlling FPV drones over cellular networks. It integrates low-latency video streaming, secure communication, and robust safety features, making it suitable for both hobbyists and professional applications.
 
+This project was partially inspired by another one — [MasinaV3](https://github.com/danielbanar/MasinaV3), and I would also like to thank its author Daniel Banar for the help and advice during the OpenIPC firmware configuration.
+I would also recommend his [YouTube channel](https://www.youtube.com/@DanielBanar), where you can find working examples of this technology in use.
+
 ## Features
 
 - **Low-Latency Video**: Delivers FPV streams with <100 ms latency using H.265 encoding.
