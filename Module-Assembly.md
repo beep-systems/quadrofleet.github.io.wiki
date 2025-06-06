@@ -1,5 +1,3 @@
-## Module Assembly
-
 This guide details the components and steps to assemble the QuadroFleet drone module. The system is designed for compatibility with off-the-shelf FPV drone parts, keeping costs low while ensuring performance.
 
 ### Bill of Materials (BOM)
