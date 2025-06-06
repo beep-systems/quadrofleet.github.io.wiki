@@ -29,7 +29,7 @@ QuadroFleet operates through a client-server model, with components communicatin
 ### 2. Ground Station (Operator Side)
 - **Hardware**: PC or smartphone running the QuadroFleet application.
 - **Functionality**:
-  - Establishes a WireGuard VPN tunnel to the drone.
+  - Establishes a connection via WireGuard VPN tunnel to the drone.
   - Reads joystick inputs (throttle, pitch, roll, yaw) from a gamepad or RC transmitter.
   - Encodes inputs into CRSF frames and sends them via UDP.
   - Decodes telemetry and overlays it on the video stream.
