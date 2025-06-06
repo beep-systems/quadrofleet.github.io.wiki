@@ -19,6 +19,16 @@ A **WireGuard VPN** ensures secure, low-latency communication between the Quadro
    - Private key example: `sHxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxFM=`
    - Public key example: `lYxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx08=`
 
+   In the same way generate private and public keys for operator's device and drone:
+   * `sHxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxFM=` - private key of VPN server
+   * `lYxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx08=` - public key of VPN server
+
+   * `yIxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxG4=` - private key of Operator Device (PC/Phone)
+   * `VGxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxnk=` - public key of Operator Device (PC/Phone)
+
+   * `QExxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxXY=` - private key of Drone (OpenIPC Camera)
+   * `TmxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxEc=` - public key of Drone (OpenIPC Camera)
+
 3. Create the WireGuard configuration file (`/etc/wireguard/wg0.conf`):
    ```bash
    [Interface]
@@ -50,7 +60,7 @@ A **WireGuard VPN** ensures secure, low-latency communication between the Quadro
 1. Install WireGuard on your PC or smartphone:
    - **Ubuntu/Debian**: `sudo apt install wireguard`
    - **Windows/macOS**: Download from [WireGuard](https://www.wireguard.com/install/)
-   - **Android/iOS**: Install the WireGuard app from the app store.
+   - **Android/iOS**: Install the WireGuard app from the [Google Play](https://play.google.com/store/apps/details?id=com.wireguard.android&hl=en).
 2. Create a client configuration file:
    ```bash
    [Interface]
@@ -65,7 +75,8 @@ A **WireGuard VPN** ensures secure, low-latency communication between the Quadro
    ```
    - Replace `<VPS_PUBLIC_IP>` with your VPS’s public IP address.
 3. Activate the VPN tunnel:
-   - On PC: `wg-quick up ./client.conf`
+   - On Windows: Run WireGuard application and activate new connection
+   - On Linux: `wg-quick up ./client.conf`
    - On mobile: Import the config file into the WireGuard app and activate.
 
 ### Step 3: Configure the Drone’s OpenIPC Camera
@@ -100,6 +111,6 @@ A **WireGuard VPN** ensures secure, low-latency communication between the Quadro
 - Test UDP communication using the QuadroFleet application.
 
 ### Notes
-- Use a VPS with low-latency connectivity (e.g., AWS, DigitalOcean) for optimal performance.
+- Use a VPS with low-latency connectivity (e.g., AWS, DigitalOcean or [IONOS](https://www.ionos.com/) VPS for 1$/mo) for optimal performance.
 - Ensure the SIM card has sufficient data and supports 4G/5G in your area.
 - If using a local PC as the VPN server, configure port forwarding (51820/UDP) on your router.
