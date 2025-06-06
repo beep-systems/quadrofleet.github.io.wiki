@@ -29,6 +29,7 @@ This guide details the components and steps to assemble the QuadroFleet drone mo
    - Mount the **SpeedyBee F405 V4 FC + ESC stack** centrally, ensuring access to UART ports.
    - Attach **Gemfan Hurrikan MCK v2 propellers** (check rotation direction: CW/CCW).
    - (Optional) Install the **GEP-M10Q GPS** module for enhanced tracking.
+   - (Optional) Print cases for SSC30KQ and GPS module. STL files are available [here](http://quadrofleet.com/downloads/3dprint_stl.zip).
 
 2. **Video and Connectivity**:
    - Mount the **SSC30KQ camera** with a 1.7mm lens, ensuring a clear forward view.
@@ -44,7 +45,7 @@ This guide details the components and steps to assemble the QuadroFleet drone mo
 4. **Wiring**:
    - Use the diagram below for connections:
      - **Camera ↔ Flight Controller**: UART (TX/RX) for CRSF protocol.
-     - **Modem ↔ Camera**: USB for data and power.
+     - **Modem ↔ Camera**: USB for data.
      - **Buck Converter**: Battery → 12V input, 5V output to camera/modem.
    - Secure wires with zip ties to minimize vibration damage.
 
@@ -52,7 +53,7 @@ This guide details the components and steps to assemble the QuadroFleet drone mo
 
 5. **Testing**:
    - Power on the drone and verify the flight controller boots correctly.
-   - Check camera connectivity via the OpenIPC web interface (default IP via DHCP).
+   - Check camera connectivity (or [flash](https://github.com/beep-systems/quadrofleet.github.io/wiki/Firmware) it first) via the OpenIPC web interface (default IP via DHCP).
    - Test modem connectivity by inserting a **SIM card** and confirming 4G/5G signal.
 
 ### Notes
