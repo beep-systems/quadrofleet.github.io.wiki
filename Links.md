@@ -1,4 +1,5 @@
 ### Project Links
+- [quadrofleet-masina repo](https://github.com/beep-systems/quadrofleet-masina) — firmware for OpenIPC
 - [MasinaV3](https://github.com/danielbanar/MasinaV3) — a project that serves as a source of inspiration; its client is used as a base for modification.
 - [Daniel Banar YouTube Channel](https://www.youtube.com/@DanielBanar) — development insights, demos, and updates.
 
