@@ -12,7 +12,7 @@ This guide details the components and steps to assemble the QuadroFleet drone mo
 |                        | GEP-M10Q GPS (optional, recommended)         | 25               | [AliExpress](https://aliexpress.com/item/1005004752373178.html) |
 | **Video System**       | SSC30KQ Camera + 1.7mm Lens (OpenIPC)        | 27               | [AliExpress](https://de.aliexpress.com/item/1005006835439125.html) |
 |                        | Quectel EC25 4G Modem                        | 40               | [AliExpress](https://de.aliexpress.com/item/1005002330780040.html) |
-|                        | 4G FPC-Antenna Signal Booster                | 2                | [AliExpress](https://de.aliexpress.com/item/1005004592746304.html) |
+|                        | 4G FPC-Antenna Signal Booster                | 2                | [AliExpress](https://de.aliexpress.com/item/1005003598304846.html) |
 | **Power System**       | DC-DC 12V-5V 3A Buck Converter              | 2                | [AliExpress](https://de.aliexpress.com/item/1005002163078645.html) |
 |                        | 3S/6S LiPo Battery Pack (3000–6000mAh)       | 20–90            | Varies |
 | **Miscellaneous**      | Wires, XT60/XT30 Connectors, Mounting Hardware | ~10            | Local/Varies |
